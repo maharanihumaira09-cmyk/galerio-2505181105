@@ -1,0 +1,14 @@
+# Berkas hasil kompilasi dan build (syarat Panduan Proyek Mandiri: tidak boleh ada di repo)
+build/
+dist/
+out/
+*.class
+*.jar
+nbproject/private/
+
+# Pengaturan lokal
+galerio.properties
+.idea/
+.vscode/
+*.log
+Thumbs.db

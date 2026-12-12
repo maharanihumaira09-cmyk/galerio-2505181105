@@ -1,0 +1,138 @@
+classDiagram
+direction TB
+class GalerioException {
+<<exception>>
+}
+class DataTidakValidException
+class KaryaSudahTerjualException
+class DataTidakDitemukanException
+class KesalahanBasisDataException
+GalerioException <|-- DataTidakValidException
+GalerioException <|-- KaryaSudahTerjualException
+GalerioException <|-- DataTidakDitemukanException
+GalerioException <|-- KesalahanBasisDataException
+
+class DapatDikirim {
+<<interface>>
++beratPaketKg() double }
+class StatusKarya {
+<<enumeration>>
+TERSEDIA
+TERJUAL }
+class Karya { <<abstract>>
+-kode: String
+-judul: String
+-harga: long
+-status: StatusKarya
++jenis()* String
++biayaPengiriman()* long
++ukuranTeks()* String
++atributKhusus()* String[]
++siapDijual() boolean
++tandaiTerjual() void }
+class Lukisan { -panjangCm: int
+-lebarCm: int }
+class Patung { -beratKg: double
+-tinggiCm: int }
+class KaryaDigital { -ukuranMB: double
+-format: String }
+Karya <|-- Lukisan
+Karya <|-- Patung
+Karya <|-- KaryaDigital
+DapatDikirim <|.. Lukisan
+DapatDikirim <|.. Patung
+Karya --> StatusKarya
+class PabrikKarya {
+<<factory>>
++buat() Karya }
+PabrikKarya ..> Karya : membuat
+
+class Seniman
+class Pembeli
+class Penjualan { -nomor: String
+-ongkir: long
+-diskon: long
++subtotal() long
++total() long }
+class DetailPenjualan { -hargaSaatJual: long }
+Seniman "1" --> "*" Karya : menciptakan
+Pembeli "1" --> "*" Penjualan : membeli
+Penjualan "1" *-- "1..*" DetailPenjualan
+DetailPenjualan --> Karya
+
+class AturanDiskon {
+<<interface strategy>>
++hitung(subtotal, jumlah) long
++nama() String }
+class TanpaDiskon
+class DiskonPaketKoleksi
+class DiskonPameran
+AturanDiskon <|.. TanpaDiskon
+AturanDiskon <|.. DiskonPaketKoleksi
+AturanDiskon <|.. DiskonPameran
+
+class DAO~T~ {
+<<interface>>
++semua() +cariId() +simpan() +perbarui() +hapus() }
+class KaryaDAO {
+<<interface>>
+}
+class SenimanDAO {
+<<interface>>
+}
+class PembeliDAO {
+<<interface>>
+}
+class PenjualanDAO {
+<<interface>>
++nomorBerikut() String }
+DAO <|-- KaryaDAO
+DAO <|-- SenimanDAO
+DAO <|-- PembeliDAO
+DAO <|-- PenjualanDAO
+class KaryaDAOMySQL
+class PenjualanDAOMySQL { +simpan() transaksi }
+class KaryaDAOMemori
+class PenjualanDAOMemori
+KaryaDAO <|.. KaryaDAOMySQL
+KaryaDAO <|.. KaryaDAOMemori
+PenjualanDAO <|.. PenjualanDAOMySQL
+PenjualanDAO <|.. PenjualanDAOMemori
+class KoneksiDB {
+<<singleton>>
++getInstance() KoneksiDB
++ambil() Connection }
+class DAOFactory {
+<<factory>>
++mysql() PaketDAO
++memori() PaketDAO }
+class PaketDAO {
+<<record>>
+}
+KaryaDAOMySQL ..> KoneksiDB
+PenjualanDAOMySQL ..> KoneksiDB
+DAOFactory ..> PaketDAO
+PaketDAO o-- KaryaDAO
+PaketDAO o-- PenjualanDAO
+
+class PengamatGaleri {
+<<interface observer>>
++galeriBerubah(pesan) }
+class KontrolGaleri { <<controller>>
++muat() +cari() +susunNota() +proses() }
+class JendelaUtama
+class PanelKatalog
+class PanelDasbor
+class PanelPenjualan
+class PanelRiwayat
+class PanelCrud~T~
+KontrolGaleri --> PaketDAO
+KontrolGaleri ..> AturanDiskon
+KontrolGaleri o-- PengamatGaleri
+PengamatGaleri <|.. JendelaUtama
+PengamatGaleri <|.. PanelKatalog
+PengamatGaleri <|.. PanelDasbor
+PengamatGaleri <|.. PanelPenjualan
+PengamatGaleri <|.. PanelRiwayat
+PengamatGaleri <|.. PanelCrud
+JendelaUtama --> KontrolGaleri
