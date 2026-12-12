@@ -2,7 +2,8 @@
 
 **Judul:** Galerio: Sistem Informasi Galeri dan Penjualan Karya Seni
 **Kategori:** Desktop Application
-**Repositori:** https://github.com/<PEMILIK>/galerio-2505181105
+**Repositori:** https://github.com/maharanihumaira09-cmyk/galerio-2505181105
+**Video demo (YouTube, maks. 3 menit):** https://youtu.be/3bIA3gTW754
 **Video demo (YouTube, maks. 3 menit):** <tempel tautan setelah diunggah>
 
 ## Deskripsi (3 paragraf)
